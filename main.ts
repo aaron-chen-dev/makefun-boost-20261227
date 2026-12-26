@@ -7,13 +7,14 @@ import { join } from 'node:path';
 
 const botDir = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const source = join(botDir, 'POSTS.json');
+const postsFileName = 'POSTS.json';
+const source = join(botDir, postsFileName);
 
 if (!existsSync(source)) {
-  console.error(`POSTS.json not found in ${botDir}`);
+  console.error(`${postsFileName} not found in ${botDir}`);
   process.exit(1);
 }
 
 mkdirSync(outputDir, { recursive: true });
-const dest = join(outputDir, 'POSTS.json');
+const dest = join(outputDir, postsFileName);
 copyFileSync(source, dest); // byte-for-byte copy, then exit 0
