@@ -15,4 +15,5 @@ if (!existsSync(source)) {
 }
 
 mkdirSync(outputDir, { recursive: true });
-copyFileSync(source, join(outputDir, 'POSTS.json')); // byte-for-byte copy, then exit 0
+const dest = join(outputDir, 'POSTS.json');
+copyFileSync(source, dest); // byte-for-byte copy, then exit 0
